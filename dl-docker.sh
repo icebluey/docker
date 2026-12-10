@@ -16,41 +16,10 @@ cd static
 # Latest version
 #_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep '<a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep 'tgz$' | sort -V | uniq | tail -n 1)"
 
-# 20.10.X
-#_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep '<a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep 'tgz$' | grep '20\.10\.' | sort -V | uniq | tail -n 1)"
+# docker-29.10.1.tgz
 
-# 23.0.X
-_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep '<a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep 'tgz$' | grep '23\.0\.' | sort -V | uniq | tail -n 1)"
-
-# 26.1.X
-#_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep '<a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep 'tgz$' | grep '26\.1\.' | sort -V | uniq | tail -n 1)"
-
-# 27.1.X
-#_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep '<a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep 'tgz$' | grep '27\.1\.' | sort -V | uniq | tail -n 1)"
-
-# 27.2.X
-#_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep '<a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep 'tgz$' | grep '27\.2\.' | sort -V | uniq | tail -n 1)"
-
-# 27.3.X
-#_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep 'a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep 'tgz$' | grep '27\.3\.' | sort -V | uniq | tail -n 1)"
-
-# 27.4.X
-#_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep 'a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep 'tgz$' | grep '27\.4\.' | sort -V | uniq | tail -n 1)"
-
-# 27.5.X
-#_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep 'a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep 'tgz$' | grep '27\.5\.' | sort -V | uniq | tail -n 1)"
-
-# 28.0.X
-#_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep 'a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep 'tgz$' | grep '28\.0\.' | sort -V | uniq | tail -n 1)"
-
-# 28.1.X
-#_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep 'a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep 'tgz$' | grep '28\.1\.' | sort -V | uniq | tail -n 1)"
-
-# 28.X
-#_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep 'a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep -i 'tgz$' | grep -E '28\.[0-9]+\.' | sort -V | uniq | tail -n 1)"
-
-# 29.X
-_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep 'a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep -i 'tgz$' | grep -E '29\.[0-9]+\.' | sort -V | uniq | tail -n 1)"
+# 29.X , docker-29.10.1.tgz
+_filename="$(wget -qO- 'https://download.docker.com/linux/static/stable/x86_64/' | grep 'a href="' | sed -e '/extras/d' | grep 'tgz"' | cut -d'"' -f2 | grep -i 'tgz$' | grep -iE 'docker-29\.[0-9]+\.' | sort -V | uniq | tail -n 1)"
 
 _version="$(echo "${_filename}" | sed 's/\.tgz$//g' | cut -d- -f2)"
 echo "Docker version ${_version}"
