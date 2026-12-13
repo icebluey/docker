@@ -8,11 +8,11 @@ echo "nameserver 8.8.8.8" >/etc/resolv.conf
 apt update -y -qqq
 apt autoremove --purge -y needrestart || : 
 
-for service in snapd.service snapd.socket docker.service containerd.service postgresql.service mysql.service mysqld.service systemd-resolved.service systemd-timesyncd unattended-upgrades udisks2.service; do
-    systemctl stop "$service" >/dev/null 2>&1 || :
+for service in snapd.service snapd.socket docker.service docker.socket containerd.service postgresql.service mysql.service mysqld.service systemd-resolved.service systemd-timesyncd unattended-upgrades udisks2.service; do
+    systemctl --force stop "$service" >/dev/null 2>&1 || : 
 done
-for service in snapd.service snapd.socket docker.service containerd.service postgresql.service mysql.service mysqld.service systemd-resolved.service systemd-timesyncd unattended-upgrades udisks2.service; do
-    systemctl disable "$service" >/dev/null 2>&1 || :
+for service in snapd.service snapd.socket docker.service docker.socket containerd.service postgresql.service mysql.service mysqld.service systemd-resolved.service systemd-timesyncd unattended-upgrades udisks2.service; do
+    systemctl disable "$service" >/dev/null 2>&1 || : 
 done
 
 rm -f /tmp/.installedpackages.tmp.txt
