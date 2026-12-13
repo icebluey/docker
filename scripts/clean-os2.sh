@@ -41,12 +41,9 @@ apt install -y libseccomp-dev libseccomp2 gperf
 apt install -y chrony
 systemctl stop chrony.service
 sed 's/^\(pool\|server\|refclock\)/#\1/g' -i /etc/chrony/chrony.conf
-sed -i '1i\
-server time1.google.com iburst minpoll 4 maxpoll 5\
-server time2.google.com iburst minpoll 4 maxpoll 5\
-server time3.google.com iburst minpoll 4 maxpoll 5\
-server time4.google.com iburst minpoll 4 maxpoll 5\
-server time.apple.com iburst minpoll 4 maxpoll 5' /etc/chrony/chrony.conf
+for server in time.apple.com time{4..1}.google.com; do
+    sed -i "1i server $server iburst minpoll 4 maxpoll 5" /etc/chrony/chrony.conf
+done
 sleep 2
 systemctl start chrony.service
 systemctl enable chrony.service
