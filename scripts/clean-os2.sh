@@ -47,7 +47,9 @@ done
 sleep 2
 systemctl start chrony.service
 systemctl enable chrony.service
-sleep 2
+sleep 5
+chronyc sources
+sleep 5
 chronyc sources
 chronyc makestep
 sleep 1
